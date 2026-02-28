@@ -1,100 +1,176 @@
-# SIAS - Student Information and Accounting System
+SIAS – Student Information and Assessment System
+ *Project Overview
 
-## 📌 Project Overview
-The Student Information and Accounting System (SIAS) is a front-end web-based prototype designed to simulate an academic and financial monitoring platform for students. The system allows students to view their enrolled subjects, grades, attendance records, billing information, reports, and personal profile in a centralized dashboard.
+SIAS (Student Information and Assessment System) is a school management system designed to help teachers manage student records, attendance, quizzes, and grades efficiently.
 
-This project was developed as part of SE102: Software Engineering 2 – Practical Activity Assessment 1.
+This system simplifies academic monitoring by organizing student data, automating grade computation, and generating structured reports.
 
----
+*Student Information
 
-## 🎯 System Objectives
-- Provide students with centralized access to academic records
-- Display enrolled subjects and schedules
-- Show grades and academic performance
-- Monitor attendance records
-- Present billing statements and balances
-- Generate academic and financial reports
-- Demonstrate modular front-end system design
+Course / Section: BSCS 2C
 
----
+Programming Language: Python
 
-## 🧩 System Modules
-- Dashboard
-- Enrolled Subjects
-- Grades
-- Attendance
-- Billing
-- Reports
-- Profile
+Testing Framework: PyTest
 
----
+IDE: Visual Studio Code
 
-# 🖥️ System Requirements
+Version Control: Git
 
-## 1️⃣ Hardware Requirements
-- Computer or laptop
-- Minimum 4GB RAM (Recommended)
-- 500MB free storage space
-- Internet connection (optional, for Git repository access)
+Repository: (Insert your GitHub link here)
 
-## 2️⃣ Software Requirements
-- Operating System: Windows, macOS, or Linux
-- Web Browser (Google Chrome, Microsoft Edge, Firefox, etc.)
-- Code Editor: Visual Studio Code (recommended)
-- Git (for version control, optional but recommended)
+*Purpose of the System
 
-## 3️⃣ Development Requirements
-- Basic knowledge of:
-  - HTML
-  - CSS
-  - Basic JavaScript
-- Modern web browser for testing
+The main purpose of SIAS is to:
 
----
+Manage student information
 
-# ⚙️ How to Run the System
+Record attendance
 
-1. Download or clone the repository.
-2. Open the project folder in Visual Studio Code.
-3. Locate the file `index.html`.
-4. Right-click and select **Open with Live Server** (if installed),
-   OR double-click `index.html` to open in a browser.
-5. Navigate through the sidebar to explore system modules.
+Input quiz and assessment scores
 
----
+Automatically compute grades
 
-# 🏗️ Project Structure
-SIAS-System/
-│
-├── index.html
-├── styles.css
-├── script.js
-├── assets/
-├── reports/
-├── README.md
+Generate reports for teachers
+
+This system helps reduce manual paperwork and calculation errors.
+
+*System Subsystems
+
+SIAS is divided into the following subsystems:
+
+1. Authentication Subsystem
+
+Handles login functionality
+
+Validates username and password
+
+Controls access to the system
+
+2.  Student Management Subsystem
+
+Add new students
+
+Edit student information
+
+Delete student records
+
+View student list
+
+3. Attendance Subsystem
+
+Record daily attendance
+
+Mark students as Present or Absent
+
+View attendance history
+
+4. Assessment/Grading Subsystem
+
+Input quiz scores
+
+Input exam scores
+
+Compute average grade
+
+Determine grade status (Pass/Fail)
+
+5. Report Generation Subsystem
+
+Display student grades
+
+Generate summary reports
+
+Show performance overview
+
+*How the System Works
+Step 1: Login
+
+User enters username and password.
+
+If correct → Access granted.
+
+If incorrect → Error message displayed.
+
+Option available: "Forgot Username/Password"
+
+Step 2: Dashboard
+
+After successful login, the user can:
+
+Manage students
+
+Record attendance
+
+Input grades
+
+View reports
+
+Step 3: Add Student
+
+Input student name
+
+Input course and year
+
+Save record to system database
+
+Step 4: Record Attendance
+
+Select student
+
+Mark attendance status
+
+Save record
+
+Step 5: Input Grades
+
+Enter quiz scores
+
+Enter exam scores
+
+System calculates:
+
+Total
+
+Average
+
+Grade equivalent
+
+Step 6: View Reports
+
+View individual student report
+
+View overall class performance
 
 
----
 
-# 🛠️ Technologies Used
-- HTML5
-- CSS3 (Dark Theme Design)
-- JavaScript (Basic UI Interaction)
-- Git (Version Control)
+✅ Secure login system
+✅ Student record management
+✅ Attendance tracking
+✅ Automated grade computation
+✅ Organized report generation
+✅ Error handling for invalid inputs
 
----
+🚀 Future Improvements
 
-# 🚀 Future Improvements
-- Backend integration (Database + Server)
-- User authentication system
-- Real-time grade computation
-- Online payment integration
-- Report export to PDF
-- Admin and Teacher modules
+Export grades to PDF
 
----
+Email notifications to students
 
-# 👨‍💻 Developer
-Mark Steven Barbarono  
-BSCS 3C  
-SE102 – Software Engineering 2
+Data visualization (charts and graphs)
+
+Role-based access (Admin, Teacher)
+
+📚 Technologies Used
+
+Python
+
+PyTest
+
+Git
+
+Visual Studio Code
+
+📌 Conclusion
+
+SIAS improves academic data management by organizing student records, attendance, and grading into one structured system. It reduces manual errors, saves time, and enhances efficiency for teachers.

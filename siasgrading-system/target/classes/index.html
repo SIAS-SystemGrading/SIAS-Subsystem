@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIAS - Student Information and Accounting System</title>
+<style>
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+/* ===== LOGIN PAGE ===== */
+#loginPage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+.login-card {
+    background-color: #1f1f1f;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+.login-card button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #32a917;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-card button:hover {
+    background-color: #28a745;
+}
+
+#errorMsg {
+    color: red;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* ===== MAIN SIAS PAGE ===== */
+#mainPage {
+    display: none;
+}
+
+/* ===== NAVIGATION ===== */
+.topnav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #1e1e1e;
+    padding: 15px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    z-index: 1000;
+}
+
+.topnav a {
+    color: #ccc;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.topnav a:hover {
+    background-color: #32a917;
+    color: #000;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main {
+    margin-top: 90px;
+    padding: 25px;
+}
+
+.card {
+    background-color: #1f1f1f;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.6);
+}
+
+h1, h3 {
+    color: #32a917;
+}
+
+/* ===== TABLES ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #333;
+    text-align: left;
+}
+
+th {
+    background-color: #2a2a2a;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #32a917;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #28a745;
+}
+
+.hidden {
+    display: none;
+}
+
+.status-pass { color: #32a917; font-weight: bold; }
+.status-fail { color: red; font-weight: bold; }
+
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage">
+  <div class="login-card">
+    <h2>SIAS Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <div id="errorMsg"></div>
+    <p style="margin-top:10px;">
+        <a href="#" onclick="forgot()" style="color:#32a917; text-decoration:underline; cursor:pointer;">Forgot Username / Password?</a>
+    </p>
+</div>
+</div>
+
+<!-- ===== MAIN PAGE ===== -->
+<div id="mainPage">
+
+<div class="topnav">
+    <a onclick="showSection('dashboard')">Dashboard</a>
+    <a onclick="showSection('subjects')">Enrolled Subjects</a>
+    <a onclick="showSection('grades')">Grades</a>
+    <a onclick="showSection('attendance')">Attendance</a>
+    <a onclick="showSection('billing')">Billing</a>
+    <a onclick="showSection('reports')">Reports</a>
+    <a onclick="showSection('profile')">Profile</a>
+    <a onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+
+<!-- Dashboard -->
+<div id="dashboard" class="section">
+    <h1>Dashboard</h1>
+    <div class="card">
+        <h3>Student Overview</h3>
+        <p><strong>Name:</strong> Juan Dela Cruz</p>
+        <p><strong>Course:</strong> BSCS</p>
+        <p><strong>Year Level:</strong> 2nd Year</p>
+        <p><strong>Status:</strong> Regular</p>
+        <p><strong>GPA:</strong> 1.75</p>
+    </div>
+    <div class="card">
+        <h3>Quick Stats</h3>
+        <p>Total Subjects: 6</p>
+        <p>Outstanding Balance: ₱3,500</p>
+        <p>Attendance Rate: 93%</p>
+    </div>
+</div>
+
+<!-- Enrolled Subjects -->
+<div id="subjects" class="section hidden">
+    <h1>Enrolled Subjects</h1>
+    <div class="card">
+        <table>
+            <tr>
+                <th>Code</th>
+                <th>Subject</th>
+                <th>Schedule</th>
+                <th>Instructor</th>
+            </tr>
+            <tr><td>THS101</td><td>Technopreneurship</td><td>MWF 8:00-9:00</td><td>Prof. Ramirez</td></tr>
+            <tr><td>CSE102</td><td>Software Engineering 2</td><td>TTH 1:00-2:30</td><td>Prof. Cruz</td></tr>
+            <tr><td>CSE103</td><td>Database Management Systems</td><td>MWF 10:00-11:00</td><td>Prof. Santos</td></tr>
+            <tr><td>PL101</td><td>Programming Languages</td><td>TTH 9:00-10:30</td><td>Prof. Dela Torre</td></tr>
+            <tr><td>CS104</td><td>Data Structures</td><td>MWF 2:00-3:00</td><td>Prof. Mendoza</td></tr>
+            <tr><td>GENED05</td><td>Ethics</td><td>Fri 3:00-5:00</td><td>Prof. Garcia</td></tr>
+        </table>
+    </div>
+</div>
+
+<!-- Grades -->
+<div id="grades" class="section hidden">
+    <h1>Grades</h1>
+    <div class="card">
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Midterm</th>
+                <th>Final</th>
+                <th>Average</th>
+                <th>Status</th>
+            </tr>
+            <tr><td>THS101</td><td>88</td><td>90</td><td>89</td><td class="status-pass">Passed</td></tr>
+            <tr><td>CSE102</td><td>91</td><td>93</td><td>92</td><td class="status-pass">Passed</td></tr>
+            <tr><td>CSE103</td><td>85</td><td>87</td><td>86</td><td class="status-pass">Passed</td></tr>
+            <tr><td>PL101</td><td>89</td><td>91</td><td>90</td><td class="status-pass">Passed</td></tr>
+            <tr><td>CS104</td><td>84</td><td>86</td><td>85</td><td class="status-pass">Passed</td></tr>
+            <tr><td>GENED05</td><td>90</td><td>92</td><td>91</td><td class="status-pass">Passed</td></tr>
+        </table>
+    </div>
+</div>
+
+<!-- Attendance -->
+<div id="attendance" class="section hidden">
+    <h1>Attendance</h1>
+    <div class="card">
+        <p>Total Classes: 30</p>
+        <p>Present: 28</p>
+        <p>Absent: 2</p>
+        <p><strong>Attendance Rate: 93%</strong></p>
+    </div>
+</div>
+
+<!-- Billing -->
+<div id="billing" class="section hidden">
+    <h1>Billing</h1>
+    <div class="card">
+        <p>Total Tuition: ₱25,000</p>
+        <p>Paid: ₱21,500</p>
+        <p><strong>Remaining Balance: ₱3,500</strong></p>
+        <button>Pay Now</button>
+    </div>
+</div>
+
+<!-- Reports -->
+<div id="reports" class="section hidden">
+    <h1>Reports</h1>
+    <div class="card">
+        <button>Generate Grade Report</button>
+        <button>Generate Billing Statement</button>
+        <button>Generate Attendance Report</button>
+    </div>
+</div>
+
+<!-- Profile -->
+<div id="profile" class="section hidden">
+    <h1>Profile</h1>
+    <div class="card">
+        <table>
+            <tr><th>Student ID</th><td>2024-000123</td></tr>
+            <tr><th>Name</th><td>Juan Dela Cruz</td></tr>
+            <tr><th>Course</th><td>BSCS</td></tr>
+            <tr><th>Year Level</th><td>2nd Year</td></tr>
+            <tr><th>Status</th><td>Regular</td></tr>
+            <tr><th>Section</th><td>BSCS 2C</td></tr>
+            <tr><th>Academic Adviser</th><td>Prof. Maria Santos</td></tr>
+            <tr><th>Email</th><td>juan.delacruz@email.com</td></tr>
+            <tr><th>Contact Number</th><td>0912-345-6789</td></tr>
+            <tr><th>Address</th><td>Cebu City, Philippines</td></tr>
+            <tr><th>Date of Birth</th><td>January 15, 2004</td></tr>
+            <tr><th>Enrollment Status</th><td>Enrolled - 2nd Semester AY 2025-2026</td></tr>
+        </table>
+    </div>
+</div>
+
+</div>
+
+<script>
+// ===== LOGIN FUNCTION =====
+function login() {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const errorMsg = document.getElementById('errorMsg');
+
+    if(username === 'juan' && password === '1234') {
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('mainPage').style.display = 'block';
+        showSection('dashboard');
+    } else {
+        errorMsg.textContent = 'Incorrect Username or Password';
+    }
+}
+
+// ===== LOGOUT =====
+function logout() {
+    document.getElementById('mainPage').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+}
+
+// ===== SHOW SECTION =====
+function showSection(id) {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(section => section.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+}
+
+
+// ===== FORGOT USERNAME / PASSWORD =====
+function forgot() {
+    alert("Please contact the school administrator to recover your username or password.");
+}
+</script>
+
+</body>
+</html>
