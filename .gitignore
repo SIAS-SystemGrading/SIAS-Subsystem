@@ -1,0 +1,9 @@
+# Java
+*.class
+target/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
